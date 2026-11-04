@@ -1,0 +1,41 @@
+@prefix fbm: <http://bp4mc2.org/def/fbm#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+<urn:facttype:Werknemer> a fbm:Objecttype;
+  rdfs:label "Werknemer";
+  fbm:role <urn:role:werknemersnummer>
+.
+<urn:role:werknemersnummer> a fbm:Role;
+  fbm:playedBy <urn:facttype:werknemersnummer>
+.
+
+<urn:facttype:werknemersnummer> a fbm:Valuetype;
+  rdfs:label "werknemersnummer";
+.
+
+<urn:facttype:WerknemerHeeftBSN> a fbm:Facttype;
+  rdfs:label "BSN";
+  fbm:role <urn:role:Werknemer.BSN>;
+  fbm:role <urn:role:BSN.werknemer>;
+  fbm:constraint [
+    a fbm:UniquenessConstraint;
+    fbm:restricts <urn:role:Werknemer.BSN>;
+  ];
+  fbm:constraint [
+    a fbm:MandatoryConstraint;
+    fbm:restricts <urn:role:Werknemer.BSN>;
+  ];
+  fbm:predicate [
+    fbm:ordersRole [fbm:role <urn:role:Werknemer.BSN>; fbm:atPosition 1];
+    fbm:ordersRole [fbm:role <urn:role:BSN.werknemer>; fbm:atPosition 2];
+    fbm:reading [
+      fbm:text "[Werknemer] heeft BSN [BSN]";
+    ];
+  ];
+.
+<urn:role:Werknemer.BSN> a fbm:Role;
+  fbm:playedBy <urn:facttype:Werknemer>
+.
+<urn:role:BSN.werknemer> a fbm:Role;
+  fbm:playedBy <urn:facttype:BSN>
+.

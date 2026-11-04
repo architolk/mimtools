@@ -1,0 +1,189 @@
+PREFIX fbm:  <http://bp4mc2.org/def/fbm#>
+PREFIX mim:  <http://modellen.mim-standaard.nl/def/mim#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+<urn:facttype:vingerafdruk>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "vingerafdruk";
+        mim:identifier  "Tvingerafdruk" .
+
+<urn:facttype:achternaam>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "achternaam";
+        mim:identifier  "Tachternaam" .
+
+<urn:facttype:werknemersnummer>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "werknemersnummer";
+        mim:identifier  "Twerknemersnummer" .
+
+<urn:facttype:voornaam>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "voornaam";
+        mim:identifier  "Tvoornaam" .
+
+<urn:facttype:woonplaatscode>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "woonplaatscode";
+        mim:identifier  "Twoonplaatscode" .
+
+<urn:facttype:BSN>  a   mim:PrimitiefDatatype;
+        rdfs:label      "BSN";
+        mim:identifier  "TBSN" .
+
+<urn:facttype:geboortedatum>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "geboortedatum";
+        mim:identifier  "Tgeboortedatum" .
+
+<urn:facttype:woonplaatsnaam>
+        a               mim:PrimitiefDatatype;
+        rdfs:label      "woonplaatsnaam";
+        mim:identifier  "Twoonplaatsnaam" .
+
+<urn:facttype:NatuurlijkPersoonWoontInWoonplaats>
+        a                    mim:Relatiesoort;
+        mim:bron             <urn:facttype:NatuurlijkPersoon>;
+        mim:doel             <urn:facttype:Woonplaats>;
+        mim:identifier       "TNatuurlijkPersoonWoontInWoonplaats";
+        mim:relatierol       [ a                  mim:RelatierolDoel;
+                               mim:doel           <urn:facttype:Woonplaats>;
+                               mim:kardinaliteit  "1..1"
+                             ];
+        mim:relatierol       [ a                  mim:RelatierolBron;
+                               mim:bron           <urn:facttype:NatuurlijkPersoon>;
+                               mim:kardinaliteit  "0..*"
+                             ];
+        mim:toelichting      "[Natuurlijk persoon] woont in [woonplaats]";
+        mim:unidirectioneel  false .
+
+<urn:facttype:IngeschreveneGeidentificeerdAlsNatuurlijkPersoon>
+        a                    mim:Relatiesoort;
+        rdfs:label           "is geïdentificeerd als";
+        mim:bron             <urn:facttype:Ingeschrevene>;
+        mim:doel             <urn:facttype:NatuurlijkPersoon>;
+        mim:identifier       "TIngeschreveneGeidentificeerdAlsNatuurlijkPersoon";
+        mim:relatierol       [ a                  mim:RelatierolDoel;
+                               mim:doel           <urn:facttype:NatuurlijkPersoon>;
+                               mim:kardinaliteit  "1..1"
+                             ];
+        mim:relatierol       [ a                  mim:RelatierolBron;
+                               mim:bron           <urn:facttype:Ingeschrevene>;
+                               mim:kardinaliteit  "0..*"
+                             ];
+        mim:toelichting      "[Ingeschrevene] is geïdentificeerd als [natuurlijk persoon]";
+        mim:unidirectioneel  false;
+        mim:verwoording      "is geïdentificeerd als" .
+
+<urn:role:geboorteplaats>
+        a                    mim:Relatiesoort;
+        mim:bron             <urn:facttype:NatuurlijkPersoon>;
+        mim:doel             <urn:facttype:Woonplaats>;
+        mim:identifier       "Tgeboorteplaats";
+        mim:kardinaliteit    "1..1";
+        mim:relatierol       [ a                   mim:RelatierolDoel;
+                               rdfs:label          "geboorteplaats";
+                               mim:doel            <urn:facttype:Woonplaats>;
+                               mim:identificerend  true;
+                               mim:kardinaliteit   "1..1"
+                             ];
+        mim:relatierol       [ a                  mim:RelatierolBron;
+                               mim:bron           <urn:facttype:NatuurlijkPersoon>;
+                               mim:kardinaliteit  "0..*"
+                             ];
+        mim:unidirectioneel  true .
+
+<urn:facttype:Woonplaatsnaam>
+        a                  mim:Attribuutsoort;
+        rdfs:label         "Woonplaatsnaam";
+        mim:identifier     "TWoonplaatsnaam";
+        mim:kardinaliteit  "0..1";
+        mim:toelichting    "[Woonplaats] heeft [woonplaatsnaam]";
+        mim:type           <urn:facttype:woonplaatsnaam> .
+
+<urn:facttype:NatuurlijkPersoonHeeftVingerafdruk>
+        a                  mim:Attribuutsoort;
+        rdfs:label         "Vingeradruk";
+        mim:identifier     "TNatuurlijkPersoonHeeftVingerafdruk";
+        mim:kardinaliteit  "1..1";
+        mim:toelichting    "[Natuurlijk persoon] heeft [vingerafdruk]";
+        mim:type           <urn:facttype:vingerafdruk> .
+
+<urn:facttype:WerknemerHeeftBSN>
+        a                  mim:Attribuutsoort;
+        rdfs:label         "BSN";
+        mim:identifier     "TWerknemerHeeftBSN";
+        mim:kardinaliteit  "1..1";
+        mim:toelichting    "[Werknemer] heeft BSN [BSN]";
+        mim:type           <urn:facttype:BSN> .
+
+<urn:role:werknemersnummer>
+        a                   mim:Attribuutsoort;
+        rdfs:label          "werknemersnummer";
+        mim:identificerend  true;
+        mim:identifier      "Twerknemersnummer";
+        mim:kardinaliteit   "1..1";
+        mim:type            <urn:facttype:werknemersnummer> .
+
+<urn:role:achternaam>
+        a                   mim:Attribuutsoort;
+        rdfs:label          "achternaam";
+        mim:identificerend  true;
+        mim:identifier      "Tachternaam";
+        mim:kardinaliteit   "1..1";
+        mim:type            <urn:facttype:achternaam> .
+
+<urn:role:woonplaatscode>
+        a                   mim:Attribuutsoort;
+        rdfs:label          "woonplaatscode";
+        mim:identificerend  true;
+        mim:identifier      "Twoonplaatscode";
+        mim:kardinaliteit   "1..1";
+        mim:type            <urn:facttype:woonplaatscode> .
+
+<urn:role:geboortedatum>
+        a                   mim:Attribuutsoort;
+        rdfs:label          "geboortedatum";
+        mim:identificerend  true;
+        mim:identifier      "Tgeboortedatum";
+        mim:kardinaliteit   "1..1";
+        mim:type            <urn:facttype:geboortedatum> .
+
+<urn:role:BSN>  a           mim:Attribuutsoort;
+        rdfs:label          "BSN";
+        mim:identificerend  true;
+        mim:identifier      "TBSN";
+        mim:kardinaliteit   "1..1";
+        mim:type            <urn:facttype:BSN> .
+
+<urn:role:voornaam>  a      mim:Attribuutsoort;
+        rdfs:label          "voornaam";
+        mim:identificerend  true;
+        mim:identifier      "Tvoornaam";
+        mim:kardinaliteit   "1..1";
+        mim:type            <urn:facttype:voornaam> .
+
+<urn:facttype:Werknemer>
+        a               mim:Objecttype;
+        rdfs:label      "Werknemer";
+        mim:attribuut   <urn:facttype:WerknemerHeeftBSN> , <urn:role:werknemersnummer>;
+        mim:identifier  "TWerknemer" .
+
+<urn:facttype:NatuurlijkPersoon>
+        a               mim:Objecttype;
+        rdfs:label      "Natuurlijk persoon";
+        mim:attribuut   <urn:facttype:NatuurlijkPersoonHeeftVingerafdruk> , <urn:role:achternaam> , <urn:role:geboortedatum> , <urn:role:voornaam>;
+        mim:identifier  "TNatuurlijkPersoon" .
+
+<urn:facttype:Woonplaats>
+        a               mim:Objecttype;
+        rdfs:label      "Woonplaats";
+        mim:attribuut   <urn:facttype:Woonplaatsnaam> , <urn:role:woonplaatscode>;
+        mim:identifier  "TWoonplaats" .
+
+<urn:facttype:Ingeschrevene>
+        a               mim:Objecttype;
+        rdfs:label      "Ingeschrevene";
+        mim:attribuut   <urn:role:BSN>;
+        mim:identifier  "TIngeschrevene" .

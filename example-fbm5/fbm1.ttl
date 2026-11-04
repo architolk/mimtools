@@ -1,0 +1,175 @@
+@prefix fbm: <http://bp4mc2.org/def/fbm#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+<urn:facttype:NatuurlijkPersoon> a fbm:Objecttype;
+  rdfs:label "Natuurlijk persoon";
+  fbm:role <urn:role:voornaam>, <urn:role:achternaam>, <urn:role:geboortedatum>, <urn:role:geboorteplaats>
+.
+<urn:role:voornaam> a fbm:Role;
+  fbm:playedBy <urn:facttype:voornaam>
+.
+<urn:role:achternaam> a fbm:Role;
+  fbm:playedBy <urn:facttype:achternaam>
+.
+<urn:role:geboortedatum> a fbm:Role;
+  fbm:playedBy <urn:facttype:geboortedatum>
+.
+<urn:role:geboorteplaats> a fbm:Role;
+  rdfs:label "geboorteplaats";
+  fbm:playedBy <urn:facttype:Woonplaats>
+.
+
+<urn:facttype:voornaam> a fbm:Valuetype;
+  rdfs:label "voornaam";
+.
+
+<urn:facttype:achternaam> a fbm:Valuetype;
+  rdfs:label "achternaam";
+.
+
+<urn:facttype:geboortedatum> a fbm:Valuetype;
+  rdfs:label "geboortedatum";
+.
+
+<urn:facttype:NatuurlijkPersoonHeeftVingerafdruk> a fbm:Facttype;
+  rdfs:label "Vingeradruk";
+  fbm:role <urn:role:NatuurlijkPersoon.vingerafdruk>;
+  fbm:role <urn:role:vingerafdruk>;
+  fbm:constraint [
+    a fbm:UniquenessConstraint;
+    fbm:restricts <urn:role:NatuurlijkPersoon.vingerafdruk>;
+  ];
+  fbm:constraint [
+    a fbm:UniquenessConstraint;
+    fbm:restricts <urn:role:vingerafdruk>;
+  ];
+  fbm:constraint [
+    a fbm:MandatoryConstraint;
+    fbm:restricts <urn:role:NatuurlijkPersoon.vingerafdruk>;
+  ];
+  fbm:predicate [
+    fbm:ordersRole [fbm:role <urn:role:NatuurlijkPersoon.vingerafdruk>; fbm:atPosition 1];
+    fbm:ordersRole [fbm:role <urn:role:vingerafdruk>; fbm:atPosition 2];
+    fbm:reading [
+      fbm:text "[Natuurlijk persoon] heeft [vingerafdruk]";
+    ];
+  ];
+.
+<urn:role:NatuurlijkPersoon.vingerafdruk> a fbm:Role;
+  fbm:playedBy <urn:facttype:NatuurlijkPersoon>
+.
+<urn:role:vingerafdruk> a fbm:Role;
+  fbm:playedBy <urn:facttype:vingerafdruk>
+.
+
+<urn:facttype:NatuurlijkPersoonWoontInWoonplaats> a fbm:Facttype;
+  rdfs:label "Woonachtig";
+  fbm:role <urn:role:NatuurlijkPersoon.woonplaats>;
+  fbm:role <urn:role:Woonplaats.natuurlijkPersoon>;
+  fbm:constraint [
+    a fbm:UniquenessConstraint;
+    fbm:restricts <urn:role:NatuurlijkPersoon.woonplaats>;
+  ];
+  fbm:constraint [
+    a fbm:MandatoryConstraint;
+    fbm:restricts <urn:role:NatuurlijkPersoon.woonplaats>;
+  ];
+  fbm:predicate [
+    fbm:ordersRole [fbm:role <urn:role:NatuurlijkPersoon.woonplaats>; fbm:atPosition 1];
+    fbm:ordersRole [fbm:role <urn:role:Woonplaats.natuurlijkPersoon>; fbm:atPosition 2];
+    fbm:reading [
+      fbm:text "[Natuurlijk persoon] woont in [woonplaats]";
+    ];
+  ];
+.
+<urn:role:NatuurlijkPersoon.woonplaats> a fbm:Role;
+  fbm:playedBy <urn:facttype:NatuurlijkPersoon>
+.
+<urn:role:Woonplaats.natuurlijkPersoon> a fbm:Role;
+  fbm:playedBy <urn:facttype:Woonplaats>
+.
+
+<urn:facttype:vingerafdruk> a fbm:Valuetype;
+  rdfs:label "vingerafdruk";
+.
+
+<urn:facttype:Ingeschrevene> a fbm:Objecttype;
+  rdfs:label "Ingeschrevene";
+  fbm:role <urn:role:BSN>
+.
+<urn:role:BSN> a fbm:Role;
+  fbm:playedBy <urn:facttype:BSN>
+.
+
+<urn:facttype:BSN> a fbm:Valuetype;
+  rdfs:label "BSN";
+.
+
+<urn:facttype:IngeschreveneGeidentificeerdAlsNatuurlijkPersoon> a fbm:Facttype;
+  rdfs:label "Identificatie";
+  fbm:role <urn:role:Ingeschrevene.natuurlijkPersoon>;
+  fbm:role <urn:role:NatuurlijkPersoon.ingeschrevene>;
+  fbm:constraint [
+    a fbm:UniquenessConstraint;
+    fbm:restricts <urn:role:Ingeschrevene.natuurlijkPersoon>;
+  ];
+  fbm:constraint [
+    a fbm:MandatoryConstraint;
+    fbm:restricts <urn:role:Ingeschrevene.natuurlijkPersoon>;
+  ];
+  fbm:predicate [
+    rdfs:label "is geïdentificeerd als";
+    fbm:ordersRole [fbm:role <urn:role:Ingeschrevene.natuurlijkPersoon>; fbm:atPosition 1];
+    fbm:ordersRole [fbm:role <urn:role:NatuurlijkPersoon.ingeschrevene>; fbm:atPosition 2];
+    fbm:reading [
+      fbm:text "[Ingeschrevene] is geïdentificeerd als [natuurlijk persoon]";
+    ];
+  ];
+.
+<urn:role:Ingeschrevene.natuurlijkPersoon> a fbm:Role;
+  fbm:playedBy <urn:facttype:Ingeschrevene>;
+.
+
+<urn:role:NatuurlijkPersoon.ingeschrevene> a fbm:Role;
+  fbm:playedBy <urn:facttype:NatuurlijkPersoon>
+.
+
+<urn:facttype:Woonplaats> a fbm:Objecttype;
+  rdfs:label "Woonplaats";
+  fbm:role <urn:role:woonplaatscode>
+.
+
+<urn:role:woonplaatscode> a fbm:Role;
+  fbm:playedBy <urn:facttype:woonplaatscode>
+.
+
+<urn:facttype:woonplaatscode> a fbm:Valuetype;
+  rdfs:label "woonplaatscode";
+.
+
+<urn:facttype:Woonplaatsnaam> a fbm:Facttype;
+  rdfs:label "Woonplaatsnaam";
+  fbm:role <urn:role:Woonplaats.naam>;
+  fbm:role <urn:role:Naam.woonplaats>;
+  fbm:constraint [
+    a fbm:UniquenessConstraint;
+    fbm:restricts <urn:role:Woonplaats.naam>;
+  ];
+  fbm:predicate [
+    fbm:ordersRole [fbm:role <urn:role:Woonplaats.naam>; fbm:atPosition 1];
+    fbm:ordersRole [fbm:role <urn:role:Naam.woonplaats>; fbm:atPosition 2];
+    fbm:reading [
+      fbm:text "[Woonplaats] heeft [woonplaatsnaam]";
+    ];
+  ];
+.
+<urn:role:Woonplaats.naam> a fbm:Role;
+  fbm:playedBy <urn:facttype:Woonplaats>
+.
+<urn:role:Naam.woonplaats> a fbm:Role;
+  fbm:playedBy <urn:facttype:woonplaatsnaam>
+.
+
+<urn:facttype:woonplaatsnaam> a fbm:Valuetype;
+  rdfs:label "woonplaatsnaam";
+.
