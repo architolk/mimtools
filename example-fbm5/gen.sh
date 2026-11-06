@@ -9,3 +9,6 @@ java -jar ../../rdf2xml/target/rdf2xml.jar total.ttl fbm2.graphml ../../rdf2xml/
 java -jar ../../rdf2rdf/target/rdf2rdf.jar -i total.ttl -o mim2.ttl -c ../fbm2mim.yaml
 java -jar ../../rdf2xml/target/rdf2xml.jar mim2.ttl mim2-n2.graphml ../mim2graphml.xsl add mim2-n2-edited.graphml
 rm total.ttl
+
+# Casus 1 - alternatief
+java -jar ../../rdf2xml/target/rdf2xml.jar fbm1a.ttl fbm1a.graphml ../../rdf2xml/fbm2graphml.xsl add fbm2-edited.graphml

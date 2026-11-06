@@ -1,0 +1,44 @@
+@prefix fbm: <http://bp4mc2.org/def/fbm#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+<urn:facttype:NatuurlijkPersoon> a fbm:Objecttype;
+  rdfs:label "Natuurlijk persoon";
+  fbm:role <urn:role:voornaam>, <urn:role:achternaam>, <urn:role:geboortedatum>, <urn:role:geboorteplaats>
+.
+<urn:role:voornaam> a fbm:Role;
+  fbm:playedBy <urn:facttype:voornaam>
+.
+<urn:role:achternaam> a fbm:Role;
+  fbm:playedBy <urn:facttype:achternaam>
+.
+<urn:role:geboortedatum> a fbm:Role;
+  fbm:playedBy <urn:facttype:geboortedatum>
+.
+<urn:role:geboorteplaats> a fbm:Role;
+  rdfs:label "geboorteplaats";
+  fbm:playedBy <urn:facttype:Woonplaats>
+.
+
+<urn:facttype:voornaam> a fbm:Valuetype;
+  rdfs:label "voornaam";
+.
+
+<urn:facttype:achternaam> a fbm:Valuetype;
+  rdfs:label "achternaam";
+.
+
+<urn:facttype:geboortedatum> a fbm:Valuetype;
+  rdfs:label "geboortedatum";
+.
+
+<urn:facttype:Ingeschrevene> a fbm:Objecttype;
+  rdfs:label "Ingeschrevene";
+  fbm:role <urn:role:BSN>
+.
+<urn:role:BSN> a fbm:Role;
+  fbm:playedBy <urn:facttype:BSN>
+.
+
+<urn:facttype:BSN> a fbm:Valuetype;
+  rdfs:label "BSN";
+.
