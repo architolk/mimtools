@@ -387,7 +387,7 @@ queries:
         }
       }
       where {
-        select ?rel (coalesce(if(str(?predicatelabel)!='',?predicatelabel,1/0),if(str(?reading)!='',?reading,1/0),?name) as ?label) (concat("T",strafter(str(?rel),"facttype:")) as ?id)
+        select ?rel (min(?kandidaat) as ?label) (concat("T",strafter(str(?rel),"facttype:")) as ?id)
         where {
           graph <urn:input> {
             ?rel a fbm:Facttype.
@@ -400,8 +400,11 @@ queries:
             ?doelrol fbm:playedBy ?doel.
             ?bron a fbm:Objecttype.
             ?doel a fbm:Objecttype.
-            OPTIONAL {?rel fbm:predicate/fbm:reading/fbm:text ?reading}
-            OPTIONAL {?rel fbm:predicate/rdfs:label ?predicatelabel}
+            OPTIONAL {
+              ?rel fbm:predicate ?predicate.
+              OPTIONAL {?predicate fbm:reading/fbm:text ?reading}
+              OPTIONAL {?predicate rdfs:label ?predicatelabel}
+            }
             FILTER (?bronrol!=?doelrol)
             FILTER NOT EXISTS {
               ?rel fbm:role ?derderol.
@@ -409,7 +412,9 @@ queries:
               FILTER (?derderol!=?bronrol && ?derderol!=?doelrol)
             }
           }
+          BIND (coalesce(if(str(?predicatelabel)!='',?predicatelabel,1/0),if(str(?reading)!='',?reading,1/0),?name) as ?kandidaat)
         }
+        group by ?rel
       }
   - title: mim:Relatiesoort en mim:Relatieklasse eigenschappen vullen
     query: >
@@ -435,7 +440,7 @@ queries:
         }
       }
       where {
-        select ?rel ?bron ?doel ?bronrollabel ?doelrollabel
+        select distinct ?rel ?bron ?doel ?bronrollabel ?doelrollabel
         where {
           graph <urn:output> {
             ?rel a ?type.
