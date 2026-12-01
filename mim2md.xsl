@@ -205,7 +205,7 @@
 <xsl:template match="*" mode="meta-eigenschappen-kenmerken">
   <xsl:if test="exists(mim:attribuut)">
     <xsl:text>|Kenmerken|</xsl:text>
-    <xsl:for-each select="key('resource',mim:attribuut/(@rdf:resource|@rdf:nodeID))"><xsl:sort select="rdfs:label"/>
+    <xsl:for-each select="key('resource',mim:attribuut/(@rdf:resource|@rdf:nodeID))"><xsl:sort select="string((rdfs:label[@xml:lang=$lang],rdfs:label)[1])"/>
       <xsl:if test="position()!=1"><xsl:text>, </xsl:text></xsl:if>
       <xsl:apply-templates select="." mode="labelledlink"/>
     </xsl:for-each>
@@ -216,7 +216,7 @@
 <xsl:template match="*" mode="meta-eigenschappen-rollen">
   <xsl:if test="exists(key('rs-bron',@rdf:about))">
     <xsl:text>|Rollen|</xsl:text>
-    <xsl:for-each select="key('rs-bron',@rdf:about)"><xsl:sort select="rdfs:label"/>
+    <xsl:for-each select="key('rs-bron',@rdf:about)"><xsl:sort select="string((rdfs:label[@xml:lang=$lang],rdfs:label)[1])"/>
       <xsl:if test="position()!=1"><xsl:text>, </xsl:text></xsl:if>
       <xsl:apply-templates select="." mode="labelledlink"/>
     </xsl:for-each>
@@ -227,7 +227,7 @@
 <xsl:template match="*" mode="meta-eigenschappen-relaties">
   <xsl:if test="exists(key('rs-doel',@rdf:about))">
     <xsl:text>|Relatie met|</xsl:text>
-    <xsl:for-each select="key('rs-doel',@rdf:about)"><xsl:sort select="rdfs:label"/>
+    <xsl:for-each select="key('rs-doel',@rdf:about)"><xsl:sort select="string((rdfs:label[@xml:lang=$lang],rdfs:label)[1])"/>
       <xsl:if test="position()!=1"><xsl:text>, </xsl:text></xsl:if>
       <xsl:apply-templates select="." mode="labelledlink"/>
     </xsl:for-each>
@@ -303,7 +303,7 @@
 <xsl:template match="*" mode="meta-constraints">
   <xsl:if test="exists(key('resource',mim:constraint/@rdf:resource))">
     <xsl:text>|Constraints|</xsl:text>
-    <xsl:for-each select="key('resource',mim:constraint/@rdf:resource)"><xsl:sort select="rdfs:label"/>
+    <xsl:for-each select="key('resource',mim:constraint/@rdf:resource)"><xsl:sort select="string((rdfs:label[@xml:lang=$lang],rdfs:label)[1])"/>
       <xsl:if test="position()!=1"><xsl:text>, </xsl:text></xsl:if>
       <xsl:value-of select="mim:specificatieText"/>
     </xsl:for-each>
@@ -360,7 +360,7 @@
 <xsl:template match="*" mode="enumeraties">
   <xsl:apply-templates select="." mode="header3"/>
   <xsl:text>De volgende waarden zijn mogelijk:&#x0a;</xsl:text>
-  <xsl:for-each select="key('resource',mim:waarde/@rdf:nodeID)"><xsl:sort select="rdfs:label"/>
+  <xsl:for-each select="key('resource',mim:waarde/@rdf:nodeID)"><xsl:sort select="string((rdfs:label[@xml:lang=$lang],rdfs:label)[1])"/>
     <xsl:text>- </xsl:text>
     <xsl:choose>
       <xsl:when test="mim:begrip[1]/@rdf:resource!=''">
