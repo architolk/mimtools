@@ -387,7 +387,7 @@ queries:
         }
       }
       where {
-        select ?rel (if(?predicatelabel!='',?predicatelabel,if(?reading!='',?reading,?name)) as ?label) (concat("T",strafter(str(?rel),"facttype:")) as ?id)
+        select ?rel (coalesce(if(str(?predicatelabel)!='',?predicatelabel,1/0),if(str(?reading)!='',?reading,1/0),?name) as ?label) (concat("T",strafter(str(?rel),"facttype:")) as ?id)
         where {
           graph <urn:input> {
             ?rel a fbm:Facttype.
